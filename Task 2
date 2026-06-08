@@ -1,0 +1,64 @@
+Contact entity
+
+@Entity
+public class Contact {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+    private String message;
+
+}
+
+Contact Repository
+
+@Repository
+public interface ContactRepository
+        extends JpaRepository<Contact, Long> {
+}
+
+
+Controller
+
+@RestController
+@CrossOrigin
+public class ContactController {
+
+    @Autowired
+    private ContactRepository repository;
+
+    @PostMapping("/contact")
+    public String saveContact(
+            @RequestParam String name,
+            @RequestParam String email,
+            @RequestParam String message) {
+
+        Contact contact = new Contact();
+
+        contact.setName(name);
+        contact.setEmail(email);
+        contact.setMessage(message);
+
+        repository.save(contact);
+
+        return "Saved Successfully";
+    }
+
+    @GetMapping("/contacts")
+    public List<Contact> getContacts() {
+        return repository.findAll();
+    }
+}
+
+output
+[
+  {
+    "id":1,
+    "name":"Om",
+    "email":"om@gmail.com",
+    "message":"Hello"
+  }
+]
