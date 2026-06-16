@@ -1,0 +1,53 @@
+contact.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contacts Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Contact Management Dashboard</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+        </tr>
+    </thead>
+
+    <tbody id="contactsTable"></tbody>
+</table>
+
+<script src="contacts.js"></script>
+
+</body>
+</html>
+
+
+
+contact.js
+fetch("http://localhost:8080/contacts")
+  .then(response => response.json())
+  .then(data => {
+
+    const table = document.getElementById("contactsTable");
+
+    data.forEach(contact => {
+
+      table.innerHTML += `
+        <tr>
+          <td>${contact.id}</td>
+          <td>${contact.name}</td>
+          <td>${contact.email}</td>
+          <td>${contact.message}</td>
+        </tr>
+      `;
+
+    });
+
+  })
+  .catch(error => console.error(error));
